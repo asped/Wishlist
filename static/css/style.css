@@ -969,16 +969,45 @@ main {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+    
+    main {
+        padding: 20px 10px;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
     .page-title {
-        font-size: 32px;
+        font-size: 28px;
     }
     
     .page-subtitle {
-        font-size: 20px;
+        font-size: 18px;
+    }
+    
+    .page-header {
+        margin-bottom: 25px;
     }
     
     .children-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .child-card {
+        padding: 20px;
+    }
+    
+    .child-name {
+        font-size: 26px;
+    }
+    
+    .child-age {
+        font-size: 18px;
     }
     
     .gift-header {
@@ -994,6 +1023,19 @@ main {
         align-items: stretch;
     }
     
+    .form-container {
+        padding: 25px 20px;
+    }
+    
+    .form-label {
+        font-size: 18px;
+    }
+    
+    .form-input, .form-textarea {
+        font-size: 16px;
+        padding: 12px;
+    }
+    
     .form-actions {
         flex-direction: column;
     }
@@ -1001,20 +1043,30 @@ main {
     .btn {
         width: 100%;
         text-align: center;
+        padding: 12px 20px;
+        font-size: 18px;
     }
     
+    .btn-small {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+    
+    /* Admin table responsive - horizontal scroll for tablets */
     .admin-table {
         overflow-x: auto;
+        padding: 15px;
+        margin: 0 -15px;
     }
     
     .admin-table table {
-        min-width: 600px;
+        min-width: 700px;
     }
     
     .admin-table th,
     .admin-table td {
-        padding: 8px 4px;
-        font-size: 14px;
+        padding: 10px 8px;
+        font-size: 15px;
     }
     
     .admin-table .actions-cell {
@@ -1022,9 +1074,165 @@ main {
     }
     
     .admin-table .btn-small {
-        padding: 4px 8px;
-        font-size: 11px;
-        margin: 1px;
+        padding: 6px 10px;
+        font-size: 13px;
+        margin: 2px;
+    }
+    
+    .status-badge {
+        padding: 8px 16px;
+        font-size: 16px;
+    }
+    
+    .empty-state {
+        padding: 40px 20px;
+    }
+    
+    .empty-state h2 {
+        font-size: 26px;
+    }
+    
+    .empty-state p {
+        font-size: 18px;
+    }
+}
+
+/* Smaller mobile devices - card-based layout */
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+    
+    main {
+        padding: 15px 5px;
+    }
+    
+    .page-title {
+        font-size: 24px;
+    }
+    
+    .page-subtitle {
+        font-size: 16px;
+    }
+    
+    .form-container {
+        padding: 20px 15px;
+        border-radius: 10px;
+    }
+    
+    .form-label {
+        font-size: 16px;
+    }
+    
+    .form-input, .form-textarea {
+        font-size: 15px;
+        padding: 10px;
+    }
+    
+    /* Transform admin tables into card layout on very small screens */
+    .admin-table {
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .admin-table table {
+        display: block;
+        min-width: 0;
+    }
+    
+    .admin-table thead {
+        display: none;
+    }
+    
+    .admin-table tbody {
+        display: block;
+    }
+    
+    .admin-table tr {
+        display: block;
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border: 2px solid #ecf0f1;
+    }
+    
+    .admin-table tr.row-purchased {
+        background-color: #f8f9fa;
+        opacity: 1;
+    }
+    
+    .admin-table td {
+        display: block;
+        padding: 8px 0;
+        font-size: 14px;
+        border: none;
+        text-align: left;
+    }
+    
+    .admin-table td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: inline-block;
+        width: 100px;
+        color: #2c3e50;
+    }
+    
+    .admin-table .gift-image-cell {
+        text-align: center;
+        padding: 10px 0;
+    }
+    
+    .admin-table .gift-image-cell:before {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+    
+    .admin-table .actions-cell {
+        padding-top: 15px;
+        margin-top: 10px;
+        border-top: 1px solid #ecf0f1;
+        white-space: normal;
+    }
+    
+    .admin-table .actions-cell:before {
+        content: "Akcie: ";
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+    
+    .admin-table .actions-cell .btn-small {
+        display: inline-block;
+        width: auto;
+        min-width: 80px;
+        margin: 3px;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .admin-table .actions-cell form {
+        display: inline-block;
+    }
+    
+    .child-name-cell, .gift-name-cell {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .description-cell {
+        max-width: 100%;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        margin: 5px 0;
     }
 }
 
